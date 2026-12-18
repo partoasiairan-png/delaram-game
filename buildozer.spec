@@ -18,7 +18,7 @@ orientation = portrait
 fullscreen = 0
 
 android.api = 35
-android.minapi = 23
+android.minapi = 24
 android.skip_update = True
 android.accept_sdk_license = True
 android.archs = arm64-v8a
