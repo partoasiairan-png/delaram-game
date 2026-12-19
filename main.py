@@ -1,4 +1,6 @@
 
+import os
+
 from kivy.app import App
 from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.image import Image
@@ -13,48 +15,53 @@ from kivy.metrics import dp
 
 Window.clearcolor = get_color_from_hex("#87CEEB")
 
+IMAGE_FILE = (
+    "ed828b3f677c2ade85290b9c00e0d5126ea81b99f3d7793ef5f76c2d808430c8.png"
+)
+
 
 class DelaramGame(App):
 
     def build(self):
-        self.sound_on = True
         self.score = 0
+        self.sound_on = True
 
         root = FloatLayout()
 
-        # Main game picture
-        background = Image(
-            source="ed828b3f677c2ade85290b9c00e0d5126ea81b99f3d7793ef5f76c2d808430c8.png",
-            allow_stretch=True,
-            keep_ratio=False
-        )
-        root.add_widget(background)
+        if os.path.exists(IMAGE_FILE):
+            background = Image(
+                source=IMAGE_FILE,
+                fit_mode="fill",
+                size_hint=(1, 1),
+                pos_hint={"x": 0, "y": 0}
+            )
+            root.add_widget(background)
+        else:
+            root.add_widget(Label(
+                text="Delaram image not found!",
+                font_size="22sp"
+            ))
 
-        # Start game button
-        start = self.make_button(
+        self.make_button(
             root, 0.62, 0.16, 0.36, 0.14,
             self.start_game
         )
 
-        # Sound button
         self.make_button(
             root, 0.48, 0.02, 0.13, 0.12,
             self.toggle_sound
         )
 
-        # Settings button
         self.make_button(
             root, 0.61, 0.02, 0.14, 0.12,
             self.settings
         )
 
-        # Scores button
         self.make_button(
             root, 0.76, 0.02, 0.13, 0.12,
             self.show_score
         )
 
-        # Exit button
         self.make_button(
             root, 0.90, 0.02, 0.09, 0.12,
             self.exit_game
@@ -72,7 +79,6 @@ class DelaramGame(App):
         )
         btn.bind(on_release=action)
         root.add_widget(btn)
-        return btn
 
     def start_game(self, instance):
         layout = GridLayout(
@@ -110,20 +116,17 @@ class DelaramGame(App):
         popup.dismiss()
         self.score += 1
 
-        message = Label(
-            text=animal + "\nGreat job!",
-            font_size="25sp"
-        )
-
         Popup(
             title="Animal Friend",
-            content=message,
+            content=Label(
+                text=animal + "\nGreat job!",
+                font_size="25sp"
+            ),
             size_hint=(0.7, 0.4)
         ).open()
 
     def toggle_sound(self, instance):
         self.sound_on = not self.sound_on
-
         status = "ON" if self.sound_on else "OFF"
 
         Popup(
