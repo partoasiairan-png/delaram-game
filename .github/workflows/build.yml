@@ -12,6 +12,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check Delaram image
+        run: |
+          echo "Checking image file..."
+          ls -lh ed828b3f677c2ade85290b9c00e0d5126ea81b99f3d7793ef5f76c2d808430c8.png
+          echo "Checking main.py..."
+          grep -n "IMAGE_FILE" main.py
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
